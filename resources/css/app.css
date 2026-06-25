@@ -1,0 +1,154 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --color-page: #fafafa;
+    --color-surface: #ffffff;
+    --color-border: #e4e4e7;
+    --color-border-subtle: #f4f4f5;
+
+    --color-ink: #18181b;
+    --color-ink-muted: #52525b;
+    --color-ink-faint: #71717a;
+
+    --color-accent: #5a84ad;
+    --color-accent-hover: #456a91;
+    --color-accent-soft: #eff6ff;
+
+    --shadow-card: 0 1px 3px rgb(24 24 27 / 0.06), 0 1px 2px rgb(24 24 27 / 0.04);
+    --shadow-card-hover: 0 10px 24px rgb(24 24 27 / 0.08), 0 4px 8px rgb(24 24 27 / 0.04);
+    --shadow-header: 0 1px 2px rgb(24 24 27 / 0.04);
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+@layer base {
+    body {
+        @apply bg-page font-sans text-ink antialiased;
+    }
+
+    ::selection {
+        @apply bg-accent/20 text-ink;
+    }
+}
+
+@layer components {
+    .metallic-bar {
+        @apply border-b border-border bg-surface/90 shadow-header backdrop-blur-md;
+    }
+
+    .metallic-panel {
+        @apply rounded-2xl border border-border bg-surface shadow-card;
+    }
+
+    .metallic-heading {
+        @apply font-bold tracking-tight text-ink;
+    }
+
+    .metallic-subheading {
+        @apply text-ink-muted;
+    }
+
+    .metallic-muted {
+        @apply text-ink-faint;
+    }
+
+    .metallic-text {
+        @apply text-ink;
+    }
+
+    .btn-metal {
+        @apply inline-flex items-center justify-center rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-white shadow-card transition duration-200 hover:bg-accent-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-page;
+    }
+
+    .btn-metal-ghost {
+        @apply inline-flex items-center justify-center rounded-lg border border-border bg-surface px-4 py-2.5 text-sm font-medium text-ink-muted shadow-card transition duration-200 hover:border-accent/30 hover:bg-accent-soft hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/30 focus-visible:ring-offset-2 focus-visible:ring-offset-page;
+    }
+
+    .nav-link-metal {
+        @apply text-ink-muted transition duration-200 hover:text-ink;
+    }
+
+    .nav-link-metal-active {
+        @apply font-medium text-accent;
+    }
+
+    .metallic-divider {
+        @apply h-px bg-border;
+    }
+
+    .metallic-badge {
+        @apply inline-flex items-center rounded-full border border-accent/20 bg-accent-soft px-3 py-1 text-xs font-medium text-accent;
+    }
+
+    .metallic-inset {
+        @apply rounded-xl border border-border bg-surface;
+    }
+
+    .section-bg-construction,
+    .section-bg-sites,
+    .section-bg-about {
+        @apply bg-page;
+    }
+
+    .section-bg-sites {
+        @apply border-t border-border-subtle;
+    }
+
+    .section-bg-about {
+        @apply border-t border-border-subtle;
+    }
+
+    .project-tile {
+        @apply block overflow-hidden rounded-2xl border border-border bg-surface p-4 shadow-card transition duration-200 hover:-translate-y-0.5 hover:shadow-card-hover;
+    }
+
+    .project-tile-image {
+        @apply relative aspect-[16/10] overflow-hidden rounded-xl border border-border-subtle bg-border-subtle;
+    }
+
+    .about-prose {
+        @apply space-y-4 text-base leading-7 text-ink-muted;
+    }
+
+    .about-prose :is(h2, h3) {
+        @apply mt-6 text-xl font-semibold text-ink;
+    }
+
+    .about-prose :is(ul, ol) {
+        @apply ms-5 space-y-2;
+    }
+
+    .about-prose ul {
+        @apply list-disc;
+    }
+
+    .about-prose ol {
+        @apply list-decimal;
+    }
+
+    .about-prose a {
+        @apply text-accent underline decoration-accent/30 underline-offset-2 transition hover:text-accent-hover;
+    }
+
+    .about-prose blockquote {
+        @apply border-s-4 border-accent/30 ps-4 italic text-ink-faint;
+    }
+
+    .about-prose strong {
+        @apply font-semibold text-ink;
+    }
+
+    .cv-job-card {
+        @apply rounded-2xl border border-border bg-surface p-6 shadow-card;
+    }
+}
